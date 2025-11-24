@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Empleados</title>
+</head>
+<body>
+    <h1>Empleados</h1>
+    <table border="1" id="empleados-tabla">
+        <tr>
+            <th>Nombre</th>
+            <th>Trabajo</th>
+            <th>Salario</th>
+        </tr>
+    </table>
+
+    <script>
+        // Aquí pegamos tu JSON de ejemplo
+        const data = {
+            "items":[
+                {"ename":"SMITH","job":"CLERK","sal":800},
+                {"ename":"ALLEN","job":"SALESMAN","sal":1600},
+                {"ename":"WARD","job":"SALESMAN","sal":1250},
+                {"ename":"JONES","job":"MANAGER","sal":2975},
+                {"ename":"MARTIN","job":"SALESMAN","sal":1250},
+                {"ename":"BLAKE","job":"MANAGER","sal":2850},
+                {"ename":"CLARK","job":"MANAGER","sal":2450},
+                {"ename":"SCOTT","job":"ANALYST","sal":3000},
+                {"ename":"KING","job":"PRESIDENT","sal":5000},
+                {"ename":"TURNER","job":"SALESMAN","sal":1500},
+                {"ename":"ADAMS","job":"CLERK","sal":1100},
+                {"ename":"JAMES","job":"CLERK","sal":950},
+                {"ename":"FORD","job":"ANALYST","sal":3000},
+                {"ename":"MILLER","job":"CLERK","sal":1300}
+            ]
+        };
+
+        const tabla = document.getElementById("empleados-tabla");
+
+        // Recorrer cada empleado y agregar fila
+        data.items.forEach(emp => {
+            const fila = document.createElement("tr");
+            fila.innerHTML = `<td>${emp.ename}</td><td>${emp.job}</td><td>${emp.sal}</td>`;
+            tabla.appendChild(fila);
+        });
+    </script>
+</body>
+</html>
